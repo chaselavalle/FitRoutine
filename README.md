@@ -20,3 +20,8 @@ by the app.
 - [Completed application](completed/)
 - [Project documentation](docs/)
 - [Completed app instructions](completed/README.md)
+
+## Download the completed app
+
+Get the latest completed application from the
+[Releases page](https://github.com/chaselavalle/FitRoutine/releases/latest).
