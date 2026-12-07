@@ -1,0 +1,5 @@
+{
+  "provider": "resend",
+  "sender": "onboarding@resend.dev",
+  "api_key": "re_REPLACE_WITH_YOUR_OWN_SENDING_KEY"
+}

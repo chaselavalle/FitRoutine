@@ -1,0 +1,2 @@
+After improving the redirect for saved older activity records, all 24 activity tests passed in 0.34 seconds.
+An upgrade smoke check on a copy of the existing database preserved profile and schedule counts, and progress, form, plan, and email pages rendered successfully.

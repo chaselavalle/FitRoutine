@@ -1,0 +1,7 @@
+<section class="recommendations" aria-labelledby="recommendations-title">
+<div class="section-heading"><h2 id="recommendations-title">Recommended for your goal</h2><span class="muted">{{ profile.fitness_level|capitalize }} level</span></div>
+<p>{{ recommendation_summary }}</p>
+<div class="workout-grid">{% for suggestion in recommendations %}{% set w = suggestion.workout %}
+<article class="workout-card {{ w.category }}"><div class="workout-card-top"><span class="icon-box">{{ icon(w.category) }}</span><span class="eyebrow">{{ w.category }}</span></div><h3>{{ w.name }}</h3><p>{{ suggestion.reason }}</p><a class="text-link" href="{{ url_for('edit_entry', profile_id=profile.id, workout_id=w.workout_id, difficulty=suggestion.difficulty) }}">Add to weekly plan ↗</a></article>
+{% endfor %}</div><p class="small muted">Suggestions use simple goal keywords. You choose the workout and day. Your saved schedule stays unchanged until you save an entry.</p>
+</section>

@@ -1,0 +1,10 @@
+{% macro icon(category) -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{% if category == 'strength' %}<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+{% elif category == 'cardio' %}<path d="m13 2-9 12h7l-1 8 10-13h-8l1-7Z"/>
+{% elif category == 'mobility' %}<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>
+{% else %}<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 11h16"/>{% endif %}
+</svg>
+{%- endmacro %}
+{% macro field_error(errors, field) %}{% if errors.get(field) %}<p class="error" id="{{ field }}-error">{{ errors[field] }}</p>{% endif %}{% endmacro %}
+{% macro invalid_option(value, allowed) %}{% if value and value not in allowed %}<option value="{{ value }}" selected>{{ value }} — invalid selection</option>{% endif %}{% endmacro %}

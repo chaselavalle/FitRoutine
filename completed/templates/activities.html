@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% from 'macros.html' import icon %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">YOUR ACTIVITY, RECORDED</p><h1>Activity &amp; progress<span class="teal">.</span></h1><p class="subtitle">Completed workouts for {{ profile.display_name }}.</p></div><a class="button" href="{{ url_for('edit_activity',profile_id=profile.id) }}">＋ Log activity</a></section>
+{% if message %}<p class="success" role="status">{{ message }}</p>{% endif %}
+<form class="filter-bar" method="get"><div><label for="period">Show completed activities</label><select id="period" name="period">{% for value,label in [('week','This week (Monday–Sunday)'),('month','This month'),('all','All time')] %}<option value="{{ value }}" {% if period==value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div><button>Show progress</button></form>
+<section class="stat-grid" aria-label="Completed activity totals">
+<article class="stat-card strength"><div><h2>Activities performed</h2><p><strong>{{ totals.count }}</strong> completed</p></div></article>
+<article class="stat-card cardio"><div><h2>Activity time</h2><p><strong>{{ totals.minutes }}</strong> minutes</p></div></article>
+<article class="stat-card mobility"><div><h2>Estimated calories burned</h2><p><strong>{{ totals.calories if totals.calories is not none else '—' }}</strong> kcal</p></div></article>
+</section>
+<p class="small muted">Calorie total includes estimates for {{ totals.calorie_count }} of {{ totals.count }} activities in this period. Missing estimates are excluded. Values are entered by you, not measured by FitRoutine.</p>
+<div class="section-heading"><h2>Activity history</h2><span>{{ records|length }} records</span></div>
+<section class="day-list" aria-label="Completed activity history">{% for r in records %}<article class="day-card activity-record"><div class="day-heading"><div><h2>{{ r.workout_name }}</h2><span class="muted small">{{ r.performed_on }} · {{ r.duration_minutes }} minutes · {{ (r.estimated_calories|string)+' estimated kcal' if r.estimated_calories is not none else 'No calorie estimate' }}</span></div><div class="entry-actions"><a href="{{ url_for('edit_activity',profile_id=profile.id,activity_id=r.id) }}">Edit</a><a class="danger-link" href="{{ url_for('delete_activity',profile_id=profile.id,activity_id=r.id) }}">Delete</a></div></div>{% if r.notes %}<p class="activity-notes">{{ r.notes }}</p>{% endif %}</article>{% else %}<div class="empty-state"><h2>No activities logged for this period.</h2><p>Log a completed workout to start tracking your activity.</p></div>{% endfor %}</section>
+{% endblock %}

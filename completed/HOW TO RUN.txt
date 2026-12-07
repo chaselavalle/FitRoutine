@@ -1,0 +1,27 @@
+FITROUTINE - WINDOWS QUICK START
+
+1. Extract the entire ZIP (right-click > Extract All).
+2. Open the extracted FitRoutine folder containing app.py.
+3. Double-click Run_FitRoutine.bat.
+4. When the terminal says the server is running, open:
+
+   http://127.0.0.1:5000
+
+Keep the terminal open. Press Ctrl+C there to stop the app.
+Python 3.11 or newer must be installed. The launcher creates a local
+virtual environment and installs the packages from requirements.txt.
+The first setup needs internet access to install packages.
+
+MANUAL SETUP (PowerShell in the FitRoutine folder)
+
+   py -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   .\.venv\Scripts\python.exe app.py
+
+START AGAIN LATER
+
+   .\.venv\Scripts\python.exe app.py
+
+Then open http://127.0.0.1:5000.
+No activation command or PowerShell execution-policy change is needed.
+

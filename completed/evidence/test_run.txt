@@ -1,0 +1,50 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\chase\Desktop\FitRoutine\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\chase\Desktop\FitRoutine
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 29 items
+
+tests/test_app.py::test_profile_and_schedule_changes_persist_after_restart PASSED [  3%]
+tests/test_app.py::test_invalid_updates_leave_saved_data_unchanged PASSED [  6%]
+tests/test_app.py::test_entries_stay_with_the_selected_profile PASSED    [ 10%]
+tests/test_app.py::test_cancel_links_and_valid_profile_edit PASSED       [ 13%]
+tests/test_black_box.py::test_TC01_empty_name_rejected PASSED            [ 17%]
+tests/test_black_box.py::test_TC02_one_character_name_saved PASSED       [ 20%]
+tests/test_black_box.py::test_TC03_whitespace_name_rejected PASSED       [ 24%]
+tests/test_black_box.py::test_TC04_missing_fields_identified PASSED      [ 27%]
+tests/test_black_box.py::test_TC05_profile_edit_reopens PASSED           [ 31%]
+tests/test_black_box.py::test_TC06_valid_entry_saved PASSED              [ 34%]
+tests/test_black_box.py::test_TC07_invalid_day_rejected PASSED           [ 37%]
+tests/test_black_box.py::test_TC08_unavailable_workout_rejected PASSED   [ 41%]
+tests/test_black_box.py::test_TC09_unsupported_difficulty_rejected PASSED [ 44%]
+tests/test_black_box.py::test_TC10_saved_changes_survive_process_restart PASSED [ 48%]
+tests/test_profiles.py::test_profile_name_required_boundary[TC01_empty] PASSED [ 51%]
+tests/test_profiles.py::test_profile_name_required_boundary[TC03_whitespace] PASSED [ 55%]
+tests/test_profiles.py::test_profile_name_required_boundary[TC02_one_character] PASSED [ 58%]
+tests/test_profiles.py::test_profile_rejects_unknown_fitness_level PASSED [ 62%]
+tests/test_profiles.py::test_TC04_profile_reports_all_missing_fields PASSED [ 65%]
+tests/test_schedule_entry.py::test_schedule_day_boundaries[empty_day] PASSED [ 68%]
+tests/test_schedule_entry.py::test_schedule_day_boundaries[Monday] PASSED [ 72%]
+tests/test_schedule_entry.py::test_schedule_day_boundaries[Sunday] PASSED [ 75%]
+tests/test_schedule_entry.py::test_schedule_day_boundaries[TC07_invalid_day] PASSED [ 79%]
+tests/test_schedule_entry.py::test_TC08_schedule_rejects_missing_workout PASSED [ 82%]
+tests/test_schedule_entry.py::test_TC09_schedule_rejects_unsupported_difficulty PASSED [ 86%]
+tests/test_workout.py::test_workout_accepts_each_supported_difficulty[beginner] PASSED [ 89%]
+tests/test_workout.py::test_workout_accepts_each_supported_difficulty[intermediate] PASSED [ 93%]
+tests/test_workout.py::test_workout_accepts_each_supported_difficulty[advanced] PASSED [ 96%]
+tests/test_workout.py::test_workout_rejects_unsupported_difficulty PASSED [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.15.2-final-0 _______________
+
+Name                Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------
+profiles.py            17      0      8      0   100%
+schedule_entry.py      16      0      6      0   100%
+---------------------------------------------------------------
+TOTAL                  33      0     14      0   100%
+Coverage JSON written to file evidence/coverage.json
+============================= 29 passed in 2.39s ==============================

@@ -1,0 +1,30 @@
+BROWSER / INTERFACE VERIFICATION LIMITS
+
+The completed version was checked through Flask's HTTP test client, a real
+HTTP server shutdown/restart test, and a real local HTTPS server with a
+verified test certificate. See completion_test_run.txt for results.
+
+Rendered form markup was parsed to verify unique IDs, associated labels,
+and existing error-description targets. Profile, catalog, plan, invalid
+form, successful save, edit/move, deletion, and failure routes are covered.
+
+Live visual and JavaScript browser checks could not be completed in this
+execution environment. The installed local Chromium binary was unavailable;
+the browser package download returned HTTP 403. The separate cloud browser
+could not reach this local server. No live desktop/mobile visual sign-off
+is claimed. Windows launcher execution also requires a Windows machine and
+was not run in this Linux environment.
+
+Suggested local visual review after startup:
+1. Open the supplied sample profiles at desktop and phone widths.
+2. Confirm the week summary, category rings, and all seven days are readable.
+3. Open Workouts, search and filter, then schedule an exercise.
+4. Switch between Walking and Interval running in the entry form: supported
+   difficulty choices should update. Save a valid entry.
+5. Edit the day to Sunday, save, and check that it moved.
+6. Try saving a profile with blank fields; check inline errors and focus.
+7. Edit a value, choose Cancel, and confirm saved data stays unchanged.
+8. Delete a sample entry and verify the confirmation and updated schedule.
+9. Stop/restart the app and verify saved changes are still present.
+
+These are review suggestions, not reported manual passes.

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% from 'macros.html' import field_error, invalid_option, icon %}
+{% block content %}
+<a class="back-link" href="{{ url_for('plan', profile_id=profile_id) if profile_id else url_for('index') }}">← {{ 'Back to plan' if profile_id else 'All profiles' }}</a>
+<section class="page-heading"><div><p class="eyebrow">START WITH YOU</p><h1>{{ 'Edit' if profile_id else 'Create' }} profile<span class="pink">.</span></h1><p class="subtitle">Your level. Your goals. Your routine.</p></div></section>
+<div class="form-layout"><section class="panel form-panel">
+<form method="post" novalidate data-dirty-form>
+<p class="form-note">All fields are required. <span class="pink">*</span></p>
+{% if save_error %}<p class="error-banner" role="alert">{{ save_error }}</p>{% endif %}
+{% if errors %}<div class="error-banner" role="alert">Profile not saved. Check the highlighted fields below.</div>{% endif %}
+<div class="field"><label for="display_name">Display name *</label><input id="display_name" name="display_name" value="{{ values.display_name }}" required autocomplete="nickname" aria-invalid="{{ 'true' if errors.get('display_name') else 'false' }}" aria-describedby="display_name-error display_name-help"><span id="display_name-help" class="field-hint">What should we call you?</span>{{ field_error(errors,'display_name') }}{% if not errors.get('display_name') %}<span id="display_name-error" hidden></span>{% endif %}</div>
+<div class="field"><label for="fitness_level">Fitness level *</label><select id="fitness_level" name="fitness_level" required aria-invalid="{{ 'true' if errors.get('fitness_level') else 'false' }}" aria-describedby="fitness_level-error"><option value="">Choose a level</option>{{ invalid_option(values.fitness_level, levels) }}{% for level in levels %}<option value="{{ level }}" {{ 'selected' if values.fitness_level == level else '' }}>{{ level|capitalize }}</option>{% endfor %}</select>{{ field_error(errors,'fitness_level') }}{% if not errors.get('fitness_level') %}<span id="fitness_level-error" hidden></span>{% endif %}</div>
+<div class="field"><label for="fitness_goal">Fitness goal *</label><input id="fitness_goal" name="fitness_goal" value="{{ values.fitness_goal }}" required placeholder="e.g. Build strength and stay consistent" aria-invalid="{{ 'true' if errors.get('fitness_goal') else 'false' }}" aria-describedby="fitness_goal-error">{{ field_error(errors,'fitness_goal') }}{% if not errors.get('fitness_goal') %}<span id="fitness_goal-error" hidden></span>{% endif %}</div>
+<div class="form-actions"><button>Save profile</button><a class="button secondary" href="{{ url_for('plan', profile_id=profile_id) if profile_id else url_for('index') }}" data-discard>Cancel</a></div>
+</form>
+{% if profile_id %}<div class="profile-delete-section"><h2>Delete this profile</h2><p class="muted small">Remove this profile and its entire weekly plan.</p><a class="danger-link" href="{{ url_for('delete_profile', profile_id=profile_id) }}">Delete profile</a></div>{% endif %}
+</section><aside class="form-aside"><span class="icon-box pink">{{ icon('strength') }}</span><h2>Make it personal.</h2><p>Your profile keeps your weekly workouts together. Create separate profiles for separate plans.</p><div class="aside-rule"></div><h3>You set the pace.</h3><p>Your level helps you find workouts. You can still choose any difficulty supported by an exercise.</p><p class="small muted">Only Save updates your profile. Cancel leaves your saved information as it was.</p></aside></div>
+{% endblock %}

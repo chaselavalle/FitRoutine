@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114"><title>{% block title %}FitRoutine{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='mark.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="app-shell">
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='mark.svg') }}" width="34" height="34" alt=""><span>FitRoutine<span class="brand-dot">.</span></span></a>
+  <nav aria-label="Main navigation">
+    <a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>Profiles</a>
+    {% if profile is defined and profile %}<a href="{{ url_for('plan', profile_id=profile.id) }}" {% if request.endpoint == 'plan' %}aria-current="page"{% endif %}>Weekly plan</a><a href="{{ url_for('workout_list', profile_id=profile.id) }}" {% if request.endpoint == 'workout_list' %}aria-current="page"{% endif %}>Workouts</a><a href="{{ url_for('activity_progress', profile_id=profile.id) }}" {% if request.endpoint in ('activity_progress','edit_activity','delete_activity') %}aria-current="page"{% endif %}>Activity &amp; progress</a>{% endif %}
+  </nav>
+  <span class="top-note">YOUR ROUTINE. YOUR PACE.</span>
+</header>
+<main id="content">{% block content %}{% endblock %}</main>
+<footer><span>FitRoutine <span class="muted">/</span> Weekly workout planner</span><span>Built around you.</span></footer>
+</div>
+</body></html>

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% from 'macros.html' import icon %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">MAKE ROOM FOR YOURSELF</p><h1>Your routine starts here<span class="pink">.</span></h1><p class="subtitle">A little structure. A week of possibilities.</p></div><a class="button" href="{{ url_for('edit_profile') }}">＋ Create profile</a></section>
+{% if message %}<p class="success" role="status">✓ {{ message }}</p>{% endif %}
+<section class="welcome-banner"><div><span class="eyebrow teal">PLAN WITH INTENTION</span><h2>One week.<br>Your kind of balance.</h2><p>Choose your workouts, find your rhythm, and build a plan that fits.</p></div><div class="orbit-art" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit orbit-three"></span>{{ icon('cardio') }}</div></section>
+<div class="section-heading"><h2>Your profiles <span class="count">{{ profiles|length }}</span></h2><span class="muted">Choose a profile to open its weekly workout plan.</span></div>
+<div class="profile-grid">
+{% for p in profiles %}<article class="profile-card"><div class="profile-card-top"><span class="avatar">{{ p.display_name[:1]|upper }}</span><span class="badge">{{ p.fitness_level|capitalize }}</span></div><h2>{{ p.display_name }}</h2><p class="goal">{{ p.fitness_goal }}</p><p class="muted">{{ p.entry_count }} scheduled workout{{ '' if p.entry_count == 1 else 's' }}</p><div class="card-actions"><a class="text-link" href="{{ url_for('plan', profile_id=p.id) }}">Open weekly plan <span aria-hidden="true">↗</span></a><a class="quiet-link" href="{{ url_for('edit_profile', profile_id=p.id) }}">Edit profile</a></div><a class="danger-link profile-delete-link" href="{{ url_for('delete_profile', profile_id=p.id) }}">Delete profile</a></article>
+{% else %}<article class="empty-state"><span class="icon-box teal">{{ icon('plan') }}</span><h2>No profiles yet.</h2><p>Start with your name, fitness level, and goal.<br>Your weekly plan will be ready when you are.</p><a class="button" href="{{ url_for('edit_profile') }}">Create your first profile</a></article>{% endfor %}
+</div>
+{% endblock %}

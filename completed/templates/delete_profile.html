@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<a class="back-link" href="{{ url_for('edit_profile', profile_id=profile.id) }}">← Back to profile</a>
+<section class="panel delete-profile-panel">
+  <p class="eyebrow">DELETE PROFILE</p>
+  <h1>Delete {{ profile.display_name }}?</h1>
+  <p>This permanently deletes this profile and its {{ entry_count }} scheduled workout{{ '' if entry_count == 1 else 's' }}. Other profiles and their plans stay unchanged.</p>
+  <p class="muted">This cannot be undone in the app. A previously saved database backup can restore data from that snapshot.</p>
+  {% if error %}<p class="error-banner" role="alert">{{ error }}</p>{% endif %}
+  <p>{{ activity_count }} logged fitness activities will also be permanently deleted.</p>
+<form method="post" action="{{ url_for('delete_profile', profile_id=profile.id) }}">
+    <div class="form-actions">
+      <button class="danger-button" name="confirm" value="delete">Delete profile and workouts</button>
+      <a class="button secondary" href="{{ url_for('edit_profile', profile_id=profile.id) }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
