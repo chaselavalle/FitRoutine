@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Your profiles</h1><p>Choose a profile to open its weekly workout plan.</p>
+<p><a class="button" href="{{ url_for('edit_profile') }}">Create profile</a></p>
+{% for p in profiles %}<article><h2>{{ p.display_name }}</h2><p>{{ p.fitness_level|capitalize }} · {{ p.fitness_goal }}</p><a href="{{ url_for('plan', profile_id=p.id) }}">Open weekly plan</a> · <a href="{{ url_for('edit_profile', profile_id=p.id) }}">Edit profile</a></article>{% else %}<p>No profiles yet. Create one to get started.</p>{% endfor %}
+{% endblock %}

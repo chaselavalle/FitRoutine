@@ -1,0 +1,52 @@
+[
+  {
+    "tc_id": "TC-01",
+    "actual": "HTTP 400; display-name error; no profile created.",
+    "result": "Pass"
+  },
+  {
+    "tc_id": "TC-02",
+    "actual": "HTTP 302; profile C saved and reopened.",
+    "result": "Pass"
+  },
+  {
+    "tc_id": "TC-03",
+    "actual": "HTTP 400; whitespace-only name rejected; no profile created.",
+    "result": "Pass"
+  },
+  {
+    "tc_id": "TC-04",
+    "actual": "All three required labels marked; HTTP 400; all three field errors; no profile created.",
+    "result": "Pass"
+  },
+  {
+    "tc_id": "TC-05",
+    "actual": "Save confirmation; reopened form contains Chase L, advanced, Build strength.",
+    "result": "Pass"
+  },
+  {
+    "tc_id": "TC-06",
+    "actual": "Save confirmation; reopened entry contains Monday, Walking, beginner.",
+    "result": "Pass"
+  },
+  {
+    "tc_id": "TC-07",
+    "actual": "HTTP 400; day error; no schedule entry created.",
+    "result": "Pass"
+  },
+  {
+    "tc_id": "TC-08",
+    "actual": "HTTP 400; workout error; no schedule entry created.",
+    "result": "Pass"
+  },
+  {
+    "tc_id": "TC-09",
+    "actual": "HTTP 400; difficulty error; no schedule entry created.",
+    "result": "Pass"
+  },
+  {
+    "tc_id": "TC-10",
+    "actual": "After server process restart: profile edits and Sunday/Interval running/advanced retained; deleted second entry absent.",
+    "result": "Pass"
+  }
+]

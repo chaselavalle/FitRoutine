@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Schedule workout</h1><p>For {{ profile.display_name }}. All fields are required.</p>
+<form method="post" novalidate>
+<label for="day">Day *</label><select id="day" name="day" required><option value="">Choose a day</option>{% for day in days %}<option {{ 'selected' if values.day == day else '' }}>{{ day }}</option>{% endfor %}</select><p class="error">{{ errors.get('day','') }}</p>
+<label for="workout_id">Workout *</label><select id="workout_id" name="workout_id" required><option value="">Choose a workout</option>{% for w in workouts %}<option value="{{ w.workout_id }}" {{ 'selected' if values.workout_id|string == w.workout_id|string else '' }}>{{ w.name }} ({{ w.supported_difficulties|join(', ') }})</option>{% endfor %}</select><p class="error">{{ errors.get('workout','') }}</p>
+<label for="difficulty">Difficulty *</label><select id="difficulty" name="difficulty" required><option value="">Choose a difficulty</option>{% for level in levels %}<option value="{{ level }}" {{ 'selected' if values.difficulty == level else '' }}>{{ level|capitalize }}</option>{% endfor %}</select><p class="error">{{ errors.get('difficulty','') }}</p>
+<button>Save entry</button> <a href="{{ url_for('plan', profile_id=profile.id) }}">Cancel</a></form>
+{% endblock %}

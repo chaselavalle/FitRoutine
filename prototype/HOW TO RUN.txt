@@ -1,0 +1,76 @@
+FITROUTINE - HOW TO RUN (WINDOWS)
+
+FIRST-TIME SETUP
+
+1. Install Python 3.11 or newer if it is not already installed.
+   Check by opening PowerShell and typing:
+
+   py --version
+
+2. Extract the full FitRoutine project ZIP using Extract All.
+   Open the extracted FitRoutine folder containing app.py,
+   requirements.txt, templates, and tests.
+   Do not try to run the project from inside the ZIP.
+
+   If you already set up the project and applied the FitRoutine fix,
+   keep using that corrected folder. FitRoutine_Fix.zip contains only
+   replacement files; it is not the complete project.
+
+3. Open that folder in VS Code, then select Terminal > New Terminal.
+   Use PowerShell. Type dir and confirm app.py and requirements.txt
+   appear in the current folder.
+
+4. Run these commands one at a time:
+
+   py -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   .\.venv\Scripts\python.exe app.py
+
+   If .venv is already set up and the packages are installed, skip
+   the first two commands.
+
+5. Keep the terminal open and visit this address in your browser:
+
+   http://127.0.0.1:5000
+
+   The terminal runs the server; the app itself opens in your browser.
+
+STARTING IT AGAIN LATER
+
+Open a terminal in the same FitRoutine folder and run:
+
+   .\.venv\Scripts\python.exe app.py
+
+Then open http://127.0.0.1:5000 in your browser.
+You do not need to reinstall the packages each time.
+These commands do not require activating the virtual environment.
+
+STOPPING THE APP
+
+Press Ctrl+C in the terminal running the app.
+Closing the browser tab alone does not stop the server.
+
+USING THE APP
+
+Create a profile with a display name, fitness level, and fitness goal.
+Save it, then open its weekly plan to add workouts. You can edit,
+move, or delete schedule entries. Choose a difficulty supported by
+the selected workout. Use Save to keep changes or Cancel to discard
+unsaved form changes.
+
+Saved profiles and schedules are stored in fitroutine.db beside
+app.py. The database is created automatically. Keep this file to
+preserve your data between runs. No separate database server or
+Node.js installation is needed.
+
+RUNNING THE TESTS (OPTIONAL)
+
+Open a terminal in the same FitRoutine folder and run:
+
+   .\.venv\Scripts\python.exe -m pytest -v
+
+To run tests with coverage for the two selected design modules:
+
+   .\.venv\Scripts\python.exe -m pytest -v --cov=profiles --cov=schedule_entry --cov-branch --cov-report=term-missing --cov-report=json:evidence/coverage.json
+
+

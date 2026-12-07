@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<h1>{{ 'Edit' if profile_id else 'Create' }} profile</h1><p>All fields are required.</p>
+<form method="post" novalidate>
+<label for="display_name">Display name *</label><input id="display_name" name="display_name" value="{{ values.display_name }}" required>
+<p class="error">{{ errors.get('display_name','') }}</p>
+<label for="fitness_level">Fitness level *</label><select id="fitness_level" name="fitness_level" required><option value="">Choose a level</option>{% for level in levels %}<option value="{{ level }}" {{ 'selected' if values.fitness_level == level else '' }}>{{ level|capitalize }}</option>{% endfor %}</select><p class="error">{{ errors.get('fitness_level','') }}</p>
+<label for="fitness_goal">Fitness goal *</label><input id="fitness_goal" name="fitness_goal" value="{{ values.fitness_goal }}" required><p class="error">{{ errors.get('fitness_goal','') }}</p>
+<button>Save profile</button> <a href="{{ url_for('index') }}">Cancel</a></form>
+{% endblock %}

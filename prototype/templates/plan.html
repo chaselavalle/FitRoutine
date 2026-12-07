@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<h1>{{ profile.display_name }}'s weekly plan</h1><p>{{ profile.fitness_level|capitalize }} · {{ profile.fitness_goal }}</p>
+{% if message %}<p class="success" role="status">{{ message }}</p>{% endif %}
+<p><a class="button" href="{{ url_for('edit_entry', profile_id=profile.id) }}">Add workout</a> <a href="{{ url_for('edit_profile', profile_id=profile.id) }}">Edit profile</a></p>
+{% for day in days %}<article><h2>{{ day }}</h2>{% for e in entries if e.day == day %}<div class="entry"><p><strong>{{ workouts[e.workout_id].name }}</strong> · {{ e.difficulty|capitalize }}</p><a href="{{ url_for('edit_entry', profile_id=profile.id, entry_id=e.id) }}">Edit or move</a><form method="post" action="{{ url_for('delete_entry', profile_id=profile.id, entry_id=e.id) }}"><button class="delete">Delete</button></form></div>{% else %}<p class="muted">No workouts scheduled.</p>{% endfor %}</article>{% endfor %}
+<details><summary>Available workouts and supported difficulties</summary>{% for w in workouts.values() %}<p>{{ w.name }}: {{ w.supported_difficulties|join(', ') }}</p>{% endfor %}</details>
+{% endblock %}
